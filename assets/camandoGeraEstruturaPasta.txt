@@ -1,0 +1,54 @@
+# Pastas raiz
+mkdir -p .github/workflows docker/postgres/init docker/app
+
+# Pacotes principais
+mkdir -p src/main/java/com/kwanzagest/{configuracao,seguranca,comum/entity,comum/dto,comum/enums,comum/util,excecao}
+
+# Módulos
+mkdir -p src/main/java/com/kwanzagest/autenticacao/{controller,service,dto/request,dto/response,entity,repository,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/utilizador/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/conta/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/categoria/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/transacao/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/transferencia/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/orcamento/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/meta/{controller,service,dto/request,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/notificacao/{controller,service,dto/response,entity,repository,enums,mapper}
+
+mkdir -p src/main/java/com/kwanzagest/relatorio/{controller,service,dto/response}
+
+mkdir -p src/main/java/com/kwanzagest/painel/{controller,service,dto/response}
+
+mkdir -p src/main/java/com/kwanzagest/auditoria/{controller,service,entity,repository,annotation,aspect,dto/response}
+
+mkdir -p src/main/java/com/kwanzagest/configuracoes/{controller,service,dto/request,dto/response}
+
+mkdir -p src/main/java/com/kwanzagest/cambio/{controller,service,entity,repository,dto/response}
+
+# Recursos
+mkdir -p src/main/resources/db/migration
+
+# Testes
+mkdir -p src/test/java/com/kwanzagest/{autenticacao,conta,transacao,transferencia,orcamento,meta,integracao,configuracao}
+
+# Ficheiros base
+touch src/main/resources/application.yml
+touch src/main/resources/application-dev.yml
+touch src/main/resources/application-prod.yml
+touch src/main/resources/application-test.yml
+touch src/main/resources/logback-spring.xml
+touch compose.yaml
+touch Dockerfile
+touch .dockerignore
+touch .env.example
+touch .gitignore
+touch README.md
+touch .github/workflows/ci.yml

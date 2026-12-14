@@ -1,0 +1,394 @@
+kwanzagest/
+│
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+│
+├── .mvn/
+│   └── wrapper/
+│       ├── maven-wrapper.jar
+│       └── maven-wrapper.properties
+│
+├── docker/
+│   ├── postgres/
+│   │   └── init/
+│   │       └── 01-init.sql
+│   └── app/
+│       └── Dockerfile
+│
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   │   └── com/
+│   │   │       └── kwanzagest/
+│   │   │           │
+│   │   │           ├── KwanzagestApplication.java
+│   │   │           │
+│   │   │           ├── configuracao/
+│   │   │           │   ├── OpenApiConfig.java
+│   │   │           │   ├── JacksonConfig.java
+│   │   │           │   ├── JpaAuditingConfig.java
+│   │   │           │   └── WebConfig.java
+│   │   │           │
+│   │   │           ├── seguranca/
+│   │   │           │   ├── SecurityConfig.java
+│   │   │           │   ├── JwtAuthenticationFilter.java
+│   │   │           │   ├── JwtService.java
+│   │   │           │   ├── CustomUserDetailsService.java
+│   │   │           │   ├── RestAuthenticationEntryPoint.java
+│   │   │           │   └── RestAccessDeniedHandler.java
+│   │   │           │
+│   │   │           ├── autenticacao/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── AuthController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── AuthService.java
+│   │   │           │   │   └── AuthServiceImpl.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   ├── RegisterRequest.java
+│   │   │           │   │   │   ├── LoginRequest.java
+│   │   │           │   │   │   ├── RefreshTokenRequest.java
+│   │   │           │   │   │   ├── LogoutRequest.java
+│   │   │           │   │   │   ├── ForgotPasswordRequest.java
+│   │   │           │   │   │   └── ResetPasswordRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       ├── AuthResponse.java
+│   │   │           │   │       └── TokenResponse.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   ├── RefreshToken.java
+│   │   │           │   │   └── PasswordResetToken.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   ├── RefreshTokenRepository.java
+│   │   │           │   │   └── PasswordResetTokenRepository.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── AuthMapper.java
+│   │   │           │
+│   │   │           ├── utilizador/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── UserController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── UserService.java
+│   │   │           │   │   └── UserServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   ├── User.java
+│   │   │           │   │   ├── Role.java
+│   │   │           │   │   ├── UserSetting.java
+│   │   │           │   │   └── NotificationPreference.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   ├── UserRepository.java
+│   │   │           │   │   ├── RoleRepository.java
+│   │   │           │   │   ├── UserSettingRepository.java
+│   │   │           │   │   └── NotificationPreferenceRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   └── UpdateUserRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── UserResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   ├── UserStatus.java
+│   │   │           │   │   └── Theme.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── UserMapper.java
+│   │   │           │
+│   │   │           ├── conta/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── FinancialAccountController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── FinancialAccountService.java
+│   │   │           │   │   └── FinancialAccountServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── FinancialAccount.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   └── FinancialAccountRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   ├── CreateAccountRequest.java
+│   │   │           │   │   │   └── UpdateAccountRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── AccountResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   └── AccountType.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── AccountMapper.java
+│   │   │           │
+│   │   │           ├── categoria/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── CategoryController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── CategoryService.java
+│   │   │           │   │   └── CategoryServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── Category.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   └── CategoryRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   ├── CreateCategoryRequest.java
+│   │   │           │   │   │   └── UpdateCategoryRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── CategoryResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   └── CategoryType.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── CategoryMapper.java
+│   │   │           │
+│   │   │           ├── transacao/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── TransactionController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── TransactionService.java
+│   │   │           │   │   └── TransactionServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   ├── Transaction.java
+│   │   │           │   │   └── TransactionAttachment.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   ├── TransactionRepository.java
+│   │   │           │   │   └── TransactionAttachmentRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   ├── CreateTransactionRequest.java
+│   │   │           │   │   │   └── UpdateTransactionRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── TransactionResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   ├── TransactionType.java
+│   │   │           │   │   ├── TransactionStatus.java
+│   │   │           │   │   └── PaymentMethod.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── TransactionMapper.java
+│   │   │           │
+│   │   │           ├── transferencia/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── TransferController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── TransferService.java
+│   │   │           │   │   └── TransferServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── Transfer.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   └── TransferRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   └── CreateTransferRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── TransferResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   └── TransferStatus.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── TransferMapper.java
+│   │   │           │
+│   │   │           ├── orcamento/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── BudgetController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── BudgetService.java
+│   │   │           │   │   └── BudgetServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   ├── Budget.java
+│   │   │           │   │   ├── BudgetCategory.java
+│   │   │           │   │   └── BudgetAlert.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   ├── BudgetRepository.java
+│   │   │           │   │   ├── BudgetCategoryRepository.java
+│   │   │           │   │   └── BudgetAlertRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   ├── CreateBudgetRequest.java
+│   │   │           │   │   │   └── UpdateBudgetRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── BudgetResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   ├── BudgetPeriod.java
+│   │   │           │   │   ├── BudgetStatus.java
+│   │   │           │   │   └── AlertStatus.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── BudgetMapper.java
+│   │   │           │
+│   │   │           ├── meta/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── SavingsGoalController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── SavingsGoalService.java
+│   │   │           │   │   └── SavingsGoalServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   ├── SavingsGoal.java
+│   │   │           │   │   └── GoalContribution.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   ├── SavingsGoalRepository.java
+│   │   │           │   │   └── GoalContributionRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── request/
+│   │   │           │   │   │   ├── CreateGoalRequest.java
+│   │   │           │   │   │   └── CreateContributionRequest.java
+│   │   │           │   │   └── response/
+│   │   │           │   │       ├── GoalResponse.java
+│   │   │           │   │       └── ContributionResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   └── GoalStatus.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── GoalMapper.java
+│   │   │           │
+│   │   │           ├── notificacao/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── NotificationController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── NotificationService.java
+│   │   │           │   │   └── NotificationServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── Notification.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   └── NotificationRepository.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   └── response/
+│   │   │           │   │       └── NotificationResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   ├── NotificationType.java
+│   │   │           │   │   └── NotificationStatus.java
+│   │   │           │   └── mapper/
+│   │   │           │       └── NotificationMapper.java
+│   │   │           │
+│   │   │           ├── relatorio/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── ReportController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── ReportService.java
+│   │   │           │   │   └── ReportServiceImpl.java
+│   │   │           │   └── dto/
+│   │   │           │       └── response/
+│   │   │           │           ├── SummaryReportResponse.java
+│   │   │           │           ├── IncomeExpenseReportResponse.java
+│   │   │           │           ├── CategoryReportResponse.java
+│   │   │           │           └── MonthlyReportResponse.java
+│   │   │           │
+│   │   │           ├── painel/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── DashboardController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── DashboardService.java
+│   │   │           │   │   └── DashboardServiceImpl.java
+│   │   │           │   └── dto/
+│   │   │           │       └── response/
+│   │   │           │           └── DashboardResponse.java
+│   │   │           │
+│   │   │           ├── auditoria/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── AuditLogController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── AuditLogService.java
+│   │   │           │   │   └── AuditLogServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── AuditLog.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   └── AuditLogRepository.java
+│   │   │           │   ├── annotation/
+│   │   │           │   │   └── Auditable.java
+│   │   │           │   ├── aspect/
+│   │   │           │   │   └── AuditAspect.java
+│   │   │           │   └── dto/
+│   │   │           │       └── response/
+│   │   │           │           └── AuditLogResponse.java
+│   │   │           │
+│   │   │           ├── configuracoes/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── SettingsController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── SettingsService.java
+│   │   │           │   │   └── SettingsServiceImpl.java
+│   │   │           │   └── dto/
+│   │   │           │       ├── request/
+│   │   │           │       │   └── UpdateSettingsRequest.java
+│   │   │           │       └── response/
+│   │   │           │           └── SettingsResponse.java
+│   │   │           │
+│   │   │           ├── cambio/
+│   │   │           │   ├── controller/
+│   │   │           │   │   └── CurrencyRateController.java
+│   │   │           │   ├── service/
+│   │   │           │   │   ├── CurrencyRateService.java
+│   │   │           │   │   └── CurrencyRateServiceImpl.java
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── CurrencyRate.java
+│   │   │           │   ├── repository/
+│   │   │           │   │   └── CurrencyRateRepository.java
+│   │   │           │   └── dto/
+│   │   │           │       └── response/
+│   │   │           │           └── CurrencyRateResponse.java
+│   │   │           │
+│   │   │           ├── comum/
+│   │   │           │   ├── entity/
+│   │   │           │   │   └── BaseEntity.java
+│   │   │           │   ├── dto/
+│   │   │           │   │   ├── ApiResponse.java
+│   │   │           │   │   └── PageResponse.java
+│   │   │           │   ├── enums/
+│   │   │           │   │   └── ErrorCode.java
+│   │   │           │   └── util/
+│   │   │           │       ├── SecurityUtils.java
+│   │   │           │       └── DateTimeUtils.java
+│   │   │           │
+│   │   │           └── excecao/
+│   │   │               ├── GlobalExceptionHandler.java
+│   │   │               ├── BusinessException.java
+│   │   │               ├── ResourceNotFoundException.java
+│   │   │               ├── UnauthorizedException.java
+│   │   │               ├── ForbiddenException.java
+│   │   │               ├── InsufficientBalanceException.java
+│   │   │               ├── InvalidOperationException.java
+│   │   │               └── ErrorResponse.java
+│   │   │
+│   │   └── resources/
+│   │       ├── application.yml
+│   │       ├── application-dev.yml
+│   │       ├── application-prod.yml
+│   │       ├── application-test.yml
+│   │       ├── logback-spring.xml
+│   │       │
+│   │       └── db/
+│   │           └── migration/
+│   │               ├── V1__create_users_and_roles.sql
+│   │               ├── V2__create_auth_tokens.sql
+│   │               ├── V3__create_user_settings.sql
+│   │               ├── V4__create_financial_accounts.sql
+│   │               ├── V5__create_categories.sql
+│   │               ├── V6__create_transactions.sql
+│   │               ├── V7__create_transfers.sql
+│   │               ├── V8__create_budgets.sql
+│   │               ├── V9__create_goals.sql
+│   │               ├── V10__create_notifications.sql
+│   │               ├── V11__create_audit_logs.sql
+│   │               ├── V12__create_currency_rates.sql
+│   │               └── V13__insert_default_data.sql
+│   │
+│   └── test/
+│       └── java/
+│           └── com/
+│               └── kwanzagest/
+│                   ├── KwanzagestApplicationTests.java
+│                   ├── autenticacao/
+│                   │   └── AuthServiceTest.java
+│                   ├── conta/
+│                   │   └── FinancialAccountServiceTest.java
+│                   ├── transacao/
+│                   │   └── TransactionServiceTest.java
+│                   ├── transferencia/
+│                   │   └── TransferServiceTest.java
+│                   ├── orcamento/
+│                   │   └── BudgetServiceTest.java
+│                   ├── meta/
+│                   │   └── SavingsGoalServiceTest.java
+│                   ├── integracao/
+│                   │   ├── AbstractIntegrationTest.java
+│                   │   ├── AuthIntegrationTest.java
+│                   │   └── TransactionIntegrationTest.java
+│                   └── configuracao/
+│                       └── TestContainersConfig.java
+│
+├── .env.example
+├── .gitignore
+├── .dockerignore
+├── compose.yaml
+├── Dockerfile
+├── pom.xml
+├── README.md
+└── LICENSE
