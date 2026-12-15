@@ -1,0 +1,416 @@
+# 📘 Relatório técnico do Projeto KwanzaGest
+
+**Sistema de Gestão Financeira Pessoal — Backend REST API**
+
+---
+
+## 1. Identificação do Projeto
+
+| Campo | Valor |
+|---|---|
+| **Nome** | KwanzaGest |
+| **Categoria** | FinTech / Personal Finance Management |
+| **Repositório** | https://github.com/OseiasDias/kwanzagest |
+| **Autor** | Oséias Dias |
+| **Linguagem** | Java 21 |
+| **Framework** | Spring Boot 3.5.9 |
+| **Arquitetura** | REST API modular |
+| **Base de dados** | PostgreSQL 16 |
+| **Moeda base** | AOA (Kwanza) |
+| **Licença** | MIT |
+
+---
+
+## 2. Visão Geral
+
+O **KwanzaGest** é uma plataforma de gestão financeira pessoal desenvolvida para a realidade angolana. Permite aos utilizadores controlar receitas, despesas, saldos bancários, orçamentos, metas de poupança e evolução financeira, com foco em segurança, integridade de dados e regras de negócio sólidas.
+
+O sistema foi concebido como um **backend REST API** profissional, pronto a ser consumido por um frontend (React, React Native, etc.) ou por aplicações móveis.
+
+---
+
+## 3. Objetivos
+
+1. Controlar receitas e despesas
+2. Gerir múltiplas contas financeiras
+3. Acompanhar saldos em tempo real
+4. Organizar operações por categorias
+5. Criar orçamentos mensais com alertas automáticos
+6. Gerar relatórios financeiros
+7. Visualizar indicadores através de gráficos (cálculos no backend)
+8. Receber notificações sobre limites orçamentais
+9. Garantir segurança e privacidade dos dados financeiros
+10. Manter histórico e rastreabilidade das operações
+
+---
+
+## 4. Arquitetura
+
+### 4.1 Arquitetura modular por funcionalidade
+
+O projeto segue uma arquitetura **modular**, onde cada módulo tem a mesma estrutura interna:
+
+```
+módulo/
+├── controller/     → endpoints REST
+├── service/        → regras de negócio
+├── repository/     → acesso a dados
+├── entity/         → entidades JPA
+├── dto/            → objetos de transferência
+├── mapper/         → conversão entity ↔ DTO
+└── enums/          → enumerações do domínio
+```
+
+### 4.2 Estrutura de pacotes
+
+```text
+com.kwanzagest/
+├── configuracao/      → OpenAPI, Jackson, JPA Auditing, Web/CORS
+├── seguranca/         → Spring Security + JWT
+├── autenticacao/      → registo, login, refresh, logout, reset password
+├── utilizador/        → perfil, roles, settings, preferências
+├── conta/             → contas financeiras
+├── categoria/         → categorias de receitas/despesas
+├── transacao/         → receitas e despesas (núcleo)
+├── transferencia/     → transferências atómicas entre contas
+├── orcamento/         → orçamentos e alertas
+├── meta/              → metas financeiras e contribuições
+├── notificacao/       → notificações
+├── relatorio/         → relatórios financeiros
+├── painel/            → dashboard (indicadores e gráficos)
+├── auditoria/         → histórico de operações (AOP)
+├── configuracoes/     → preferências gerais
+├── cambio/            → taxas de câmbio
+├── comum/             → classes partilhadas (BaseEntity, ApiResponse)
+└── excecao/           → tratamento global de exceções
+```
+
+### 4.3 Camadas
+
+```
+Cliente (HTTP)
+    ↓
+Controller (@RestController)
+    ↓
+Service (@Service + @Transactional)
+    ↓
+Repository (Spring Data JPA)
+    ↓
+PostgreSQL
+```
+
+---
+
+## 5. Stack Tecnológica
+
+| Tecnologia | Versão | Finalidade |
+|---|---|---|
+| Java | 21 | Linguagem |
+| Spring Boot | 3.5.9 | Framework principal |
+| Spring Web | — | API REST |
+| Spring Security | 6.5.x | Segurança |
+| JJWT | 0.12.3 | Tokens JWT |
+| Spring Data JPA | 3.5.x | Persistência |
+| Hibernate | 6.6.x | ORM |
+| PostgreSQL | 16 | Base de dados |
+| Flyway | 11.7.x | Migrações |
+| Lombok | 1.18.x | Redução de boilerplate |
+| Springdoc OpenAPI | 2.10.1 | Documentação Swagger |
+| JUnit 5 | 5.12.x | Testes |
+| Mockito | 5.17.x | Testes unitários |
+| Testcontainers | 1.19.x | Testes de integração |
+| Docker + Compose | — | Containerização |
+| Maven | 3.9.9 | Gestão de dependências |
+
+---
+
+## 6. Modelo de Dados
+
+### 6.1 Entidades (19 principais)
+
+**Autenticação e utilizadores:**
+1. `User` — utilizadores registados
+2. `Role` — papéis de acesso (USER, ADMIN)
+3. `RefreshToken` — renovação de tokens
+4. `PasswordResetToken` — recuperação de password
+5. `UserSetting` — preferências gerais
+6. `NotificationPreference` — preferências de notificações
+
+**Financeiro:**
+7. `FinancialAccount` — contas financeiras
+8. `Category` — categorias de receitas/despesas
+9. `Transaction` — transações (receitas e despesas)
+10. `Transfer` — transferências entre contas
+11. `TransactionAttachment` — comprovativos anexados
+
+**Planeamento:**
+12. `Budget` — orçamentos
+13. `BudgetCategory` — categorias associadas ao orçamento
+14. `BudgetAlert` — alertas gerados por orçamento
+15. `SavingsGoal` — metas financeiras
+16. `GoalContribution` — contribuições para metas
+
+**Comunicação e auditoria:**
+17. `Notification` — notificações
+18. `AuditLog` — histórico de operações
+19. `CurrencyRate` — taxas de câmbio
+
+### 6.2 Relacionamentos principais
+
+| Entidade principal | Relacionamento | Entidade relacionada | Cardinalidade |
+|---|---|---|---|
+| User | Possui | FinancialAccount | 1:N |
+| User | Possui | Transaction | 1:N |
+| User | Define | Budget | 1:N |
+| User | Estabelece | SavingsGoal | 1:N |
+| User | Possui | Role | N:M |
+| FinancialAccount | Regista | Transaction | 1:N |
+| Category | Classifica | Transaction | 1:N |
+| FinancialAccount | Origina | Transfer | 1:N |
+| Budget | Contém | BudgetCategory | 1:N |
+| SavingsGoal | Recebe | GoalContribution | 1:N |
+
+### 6.3 Migrações Flyway (V1–V12)
+
+| Versão | Tabela(s) criada(s) |
+|---|---|
+| V1 | `roles`, `users`, `user_roles` |
+| V2 | `refresh_tokens`, `password_reset_tokens` |
+| V3 | `user_settings`, `notification_preferences` |
+| V4 | `financial_accounts` |
+| V5 | `categories` (+ dados iniciais: 5 receitas + 7 despesas) |
+| V6 | `transactions`, `transaction_attachments` |
+| V7 | `transfers` |
+| V8 | `budgets`, `budget_categories`, `budget_alerts` |
+| V9 | `savings_goals`, `goal_contributions` |
+| V10 | `notifications` |
+| V11 | `audit_logs` |
+| V12 | `currency_rates` |
+
+---
+
+## 7. Regras de Negócio (RN01–RN07)
+
+| Código | Regra | Implementação |
+|---|---|---|
+| **RN01** | Receita aumenta saldo; despesa diminui; transferência move origem → destino; pendentes e canceladas não afetam saldo | `TransactionServiceImpl` + `TransferServiceImpl` com `@Transactional` |
+| **RN02** | Bloqueio de saldo insuficiente | Validação `currentBalance >= amount` antes de debitar |
+| **RN03** | Isolamento total entre utilizadores | Todas as queries filtram por `user_id` do utilizador autenticado |
+| **RN04** | Categoria EXPENSE só em despesas; INCOME só em receitas; categorias usadas não se eliminam fisicamente | Validação no `TransactionServiceImpl` + soft delete (`active = false`) |
+| **RN05** | Orçamentos calculados com despesas efetivas; alertas em 50/80/100/120% sem duplicados | `BudgetServiceImpl.evaluateAndGenerateAlerts` + `existsByBudgetIdAndThreshold` |
+| **RN06** | Transferência: contas diferentes, mesmo utilizador, moeda igual, valor > 0, atómica | `TransferServiceImpl` com `PESSIMISTIC_WRITE` nas duas contas + constraint na BD |
+| **RN07** | BCrypt, JWT curto, refresh com rotação, validação de propriedade, auditoria | `SecurityConfig` + `JwtService` + `AuditAspect` |
+
+---
+
+## 8. Módulos Funcionais (12)
+
+| Nº | Módulo | Endpoints principais |
+|---|---|---|
+| 01 | Autenticação | `/api/v1/auth/register`, `/login`, `/refresh`, `/logout`, `/forgot-password`, `/reset-password` |
+| 02 | Utilizadores | `GET/PUT/DELETE /api/v1/users/me` |
+| 03 | Contas financeiras | `POST/GET/PUT/DELETE /api/v1/accounts`, `GET /balance` |
+| 04 | Categorias | `POST/GET/PUT/DELETE /api/v1/categories`, `GET /defaults` |
+| 05 | Transações | `POST/GET/PUT/DELETE /api/v1/transactions` (paginado com filtros) |
+| 06 | Transferências | `POST/GET/DELETE /api/v1/transfers` |
+| 07 | Orçamentos | `POST/GET/PUT/DELETE /api/v1/budgets`, `GET /active` |
+| 08 | Metas financeiras | `POST/GET /api/v1/goals`, `POST/GET /{id}/contributions`, `PATCH /{id}/complete` |
+| 09 | Notificações | `GET /api/v1/notifications`, `PATCH /{id}/read`, `PATCH /read-all`, `GET /unread-count` |
+| 10 | Relatórios | `GET /api/v1/reports/summary`, `/income-expenses`, `/categories`, `/monthly` |
+| 11 | Painel (Dashboard) | `GET /api/v1/dashboard` |
+| 12 | Auditoria | `GET /api/v1/audit-logs` |
+| + | Configurações | `GET/PUT /api/v1/settings` |
+| + | Câmbios | `GET /api/v1/currency-rates/latest`, `/history`, `/convert`, `POST` |
+
+---
+
+## 9. Segurança
+
+### 9.1 Autenticação JWT
+
+- **Access token**: expiração curta (15 min por defeito)
+- **Refresh token**: expiração longa (7 dias), com **rotação** (o antigo é revogado ao ser usado)
+- **Revogação**: logout revoga o refresh token; reset de password revoga todos os refresh tokens do utilizador
+- **Assinatura**: HMAC-SHA256 com chave secreta configurável via `JWT_SECRET`
+
+### 9.2 Password
+
+- Encriptada com **BCrypt** (força 12)
+- Validação: mínimo 8 caracteres, pelo menos uma minúscula, uma maiúscula e um dígito
+
+### 9.3 Isolamento (RN03)
+
+- Todos os services obtêm o utilizador autenticado do `SecurityContext`
+- Todas as queries filtram por `user_id`
+- Um utilizador nunca consegue ver ou alterar dados de outro
+
+### 9.4 Auditoria
+
+- Anotação `@Auditable(action, entityName)` + `AuditAspect` (AOP)
+- Regista: utilizador, ação, entidade, entityId, oldValue/newValue (JSONB), IP, timestamp
+- Corre em transação separada (`Propagation.REQUIRES_NEW`)
+- Falha silenciosa: nunca bloqueia a operação principal
+
+---
+
+## 10. Decisões Técnicas
+
+| Decisão | Justificação |
+|---|---|
+| **`BigDecimal`** para valores monetários | Evita erros de precisão de `double`/`float` |
+| **`@Transactional` + `PESSIMISTIC_WRITE`** | Evita condições de corrida em operações financeiras (transferências, contribuições, transações) |
+| **Soft delete** (`active = false`) | Preserva histórico e rastreabilidade |
+| **Cálculos no backend** | Dashboard e relatórios são calculados no servidor; o frontend recebe valores prontos |
+| **Arquitetura modular** | Facilita manutenção, testes e evolução |
+| **Moeda base AOA** | Contas com moedas diferentes não somam saldos sem conversão |
+| **UUID como PK** | Evita colisões e expõe menos informação que IDs sequenciais |
+| **Flyway** | Migrações versionadas e reproduzíveis |
+| **Swagger/OpenAPI** | Documentação interativa da API |
+| **Testcontainers** | Testes de integração com PostgreSQL efémero, sem depender de BD local |
+
+---
+
+## 11. Testes
+
+### 11.1 Testes unitários (Mockito)
+
+| Classe | O que testa |
+|---|---|
+| `AuthServiceTest` | Registo com email novo, registo com email existente |
+| `FinancialAccountServiceTest` | Criação, nome duplicado, desativação com saldo não nulo |
+| `TransactionServiceTest` | Despesa reduz saldo, saldo insuficiente, categoria com tipo errado, cancelamento reverte saldo |
+| `TransferServiceTest` | Transferência move dinheiro, contas iguais, saldo insuficiente, moeda diferente |
+| `BudgetServiceTest` | Datas inválidas, criação de orçamento |
+| `SavingsGoalServiceTest` | Contribuição debita conta, conclusão automática, saldo insuficiente |
+
+### 11.2 Testes de integração (Testcontainers)
+
+| Classe | O que testa |
+|---|---|
+| `AuthIntegrationTest` | Registo + login completos contra PostgreSQL real |
+| `TransactionIntegrationTest` | Criação de conta + transação + verificação de saldo |
+| `KwanzagestApplicationTests` | Arranque do contexto Spring |
+
+### 11.3 CI (GitHub Actions)
+
+- Build + testes unitários + testes de integração em cada push para `main`
+- Runner Ubuntu com Docker disponível (Testcontainers funciona)
+
+---
+
+## 12. Docker
+
+### 12.1 Docker Compose (desenvolvimento)
+
+```yaml
+services:
+  postgres:   # PostgreSQL 16 Alpine, porta 5433 → 5432
+  pgadmin:    # pgAdmin 4, porta 5050
+```
+
+### 12.2 Dockerfile (multi-stage)
+
+- **Stage 1 (build)**: `maven:3.9.9-eclipse-temurin-21` — compila o JAR
+- **Stage 2 (runtime)**: `eclipse-temurin:21-jre-alpine` — imagem leve (~200 MB)
+- Utilizador não-root (`appuser`)
+- `JAVA_OPTS` com `-XX:+UseContainerSupport -XX:MaxRAMPercentage=75.0`
+
+### 12.3 Mirror Aliyun
+
+Para acelerar o download de dependências Maven dentro do container, foi adicionado `docker/app/settings.xml` com o mirror Aliyun.
+
+---
+
+## 13. Estado do Projeto
+
+### 13.1 Funcionalidades implementadas
+
+| Módulo | Estado |
+|---|---|
+| Autenticação (register, login, refresh, logout, reset) | ✅ |
+| Utilizadores (perfil, atualização, desativação) | ✅ |
+| Contas financeiras (CRUD + saldo consolidado) | ✅ |
+| Categorias (CRUD + predefinidas + filtro por tipo) | ✅ |
+| Transações (CRUD + filtros + paginação + cancelamento) | ✅ |
+| Transferências (CRUD + cancelamento + atomicidade) | ✅ |
+| Orçamentos (CRUD + alertas + cálculo de consumo) | ✅ |
+| Metas financeiras (CRUD + contribuições + conclusão automática) | ✅ |
+| Notificações (listagem, marcar como lida, contagem) | ✅ |
+| Relatórios (resumo, receitas vs despesas, por categoria, mensal) | ✅ |
+| Dashboard (indicadores + 6 séries de gráficos) | ✅ |
+| Auditoria (AOP + listagem) | ✅ |
+| Configurações (moeda, idioma, tema, notificações) | ✅ |
+| Câmbios (taxa mais recente, histórico, conversão, criação) | ✅ |
+| Tratamento global de exceções | ✅ |
+| Testes unitários + integração | ✅ |
+| Docker + Compose + CI | ✅ |
+
+### 13.2 Pendentes / melhorias futuras
+
+- **Eventos Spring** (`ApplicationEventPublisher` + `@EventListener`) para ligar `TransactionService` → `BudgetService` → `NotificationService` (alertas automáticos)
+- **Captura de `oldValue`** na auditoria (atualmente só captura `newValue`)
+- **Endpoints ADMIN** para gestão de utilizadores e papéis
+- **Paginação** em relatórios para períodos muito grandes (atualmente usa `PageRequest.of(0, Integer.MAX_VALUE)`)
+- **Snapshots diários de saldo** para evolução de saldo mais rigorosa
+- **Frontend** (React + TypeScript)
+- **Deploy** (Docker Hub, cloud, etc.)
+
+---
+
+## 14. Como Executar
+
+### 14.1 Pré-requisitos
+
+- Java 21
+- Maven 3.9+ (ou `./mvnw`)
+- Docker + Docker Compose
+- Git
+
+### 14.2 Passos
+
+```bash
+# 1. Clonar
+git clone https://github.com/OseiasDias/kwanzagest.git
+cd kwanzagest
+
+# 2. Configurar variáveis de ambiente
+cp .env.example .env
+# editar .env se necessário
+
+# 3. Subir PostgreSQL + pgAdmin
+docker compose up -d
+
+# 4. Compilar e arrancar
+export $(grep -v '^#' .env | xargs)
+./mvnw spring-boot:run
+```
+
+### 14.3 Acesso
+
+- **API:** http://localhost:8080
+- **Swagger UI:** http://localhost:8080/swagger-ui.html
+- **OpenAPI JSON:** http://localhost:8080/v3/api-docs
+- **pgAdmin:** http://localhost:5050
+
+---
+
+## 15. Conclusão
+
+O **KwanzaGest** é um backend profissional, modular e seguro, que implementa todas as funcionalidades essenciais de um sistema de gestão financeira pessoal, com foco na realidade angolana (moeda AOA).
+
+Destacam-se:
+
+- **Qualidade de código**: arquitetura modular, separação clara de responsabilidades, nomenclatura consistente
+- **Integridade financeira**: `BigDecimal`, atomicidade, bloqueio pessimista, validação de saldo
+- **Segurança**: JWT com rotação, BCrypt, isolamento entre utilizadores, auditoria
+- **Testes**: unitários (Mockito) e de integração (Testcontainers)
+- **DevOps**: Docker multi-stage, Docker Compose, CI com GitHub Actions
+- **Documentação**: Swagger/OpenAPI, README detalhado
+
+O projeto está pronto para ser apresentado profissionalmente e para evoluir com um frontend e deployment em produção.
+
+---
+
+**Autor:** Oséias Dias  
+**Repositório:** https://github.com/OseiasDias/kwanzagest  
+**Licença:** MIT

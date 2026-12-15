@@ -1,0 +1,745 @@
+# 📗 Relatório Funcional do KwanzaGest
+
+## Sistema de Gestão Financeira Pessoal — Explicado para Todos
+
+---
+
+## 1. O que é o KwanzaGest?
+
+O **KwanzaGest** é um sistema informático que ajuda as pessoas a **controlar o seu dinheiro**. Pensa nele como um **caderno de contas digital**, mas muito mais inteligente: em vez de escreveres à mão quanto ganhaste e quanto gastaste, o sistema faz isso por ti, organiza tudo, avisa-te quando estás a gastar demasiado e mostra-te gráficos com a tua situação financeira.
+
+Foi criado a pensar na **realidade angolana**, usando o **Kwanza (AOA)** como moeda principal.
+
+### Para quem é?
+
+- Pessoas que querem saber para onde vai o seu dinheiro
+- Trabalhadores por conta própria
+- Pequenos empreendedores
+- Estudantes universitários
+- Qualquer pessoa que queira organizar os seus rendimentos e despesas
+
+---
+
+## 2. Como o sistema está organizado
+
+O KwanzaGest está dividido em **12 áreas principais** (chamadas módulos). Cada área trata de um aspeto diferente das tuas finanças:
+
+| Nº | Área | O que faz |
+|---|---|---|
+| 1 | **Autenticação** | Registo, login e segurança da conta |
+| 2 | **Utilizadores** | O teu perfil pessoal |
+| 3 | **Contas Financeiras** | As tuas contas (banco, carteira, poupança) |
+| 4 | **Categorias** | Como classificas as tuas receitas e despesas |
+| 5 | **Transações** | O registo de cada receita e despesa |
+| 6 | **Transferências** | Passar dinheiro entre as tuas contas |
+| 7 | **Orçamentos** | Definir limites de gastos |
+| 8 | **Metas Financeiras** | Objetivos de poupança |
+| 9 | **Notificações** | Avisos e alertas |
+| 10 | **Relatórios** | Análises da tua situação financeira |
+| 11 | **Painel (Dashboard)** | Resumo visual com gráficos |
+| 12 | **Auditoria** | Histórico de tudo o que fizeste |
+
+---
+
+## 3. Explicação de cada Entidade (o que cada "peça" do sistema faz)
+
+### 3.1 Autenticação e Utilizadores
+
+#### 👤 User (Utilizador)
+**O que é:** Representa **tu**, a pessoa que usa o sistema.
+
+**O que faz:**
+- Guarda o teu nome completo, email, número de telefone e fotografia de perfil
+- Guarda a tua password (de forma encriptada, para ninguém a poder ler)
+- Sabe se a tua conta está ativa, inativa ou bloqueada
+- Registra quando criaste a conta e quando foi atualizada pela última vez
+
+**Funções:**
+- Registar um novo utilizador
+- Atualizar o perfil (nome, telefone, foto)
+- Consultar o perfil
+- Alterar a password
+- Alterar o email
+- Desativar a conta
+
+**Exemplo prático:** Quando te registas no KwanzaGest, é criado um "User" com o teu nome, email e password. É a tua identidade no sistema.
+
+---
+
+#### 🎭 Role (Papel)
+**O que é:** Representa o **tipo de acesso** que um utilizador tem.
+
+**O que faz:**
+- Define se és um utilizador normal (`USER`) ou um administrador (`ADMIN`)
+- Um administrador pode fazer coisas que um utilizador normal não pode (ex.: gerir taxas de câmbio)
+
+**Funções:**
+- Criar papéis
+- Consultar papéis
+- Associar um papel a um utilizador
+- Remover um papel de um utilizador
+
+**Exemplo prático:** Todos os utilizadores têm o papel `USER`. Alguns podem ter também `ADMIN` para tarefas administrativas.
+
+---
+
+#### 🔑 RefreshToken (Token de Renovação)
+**O que é:** Uma espécie de **"chave de sessão"** que permite manter-te ligado ao sistema sem teres de fazer login constantemente.
+
+**O que faz:**
+- É gerado quando fazes login
+- Permite renovar o teu acesso quando o token principal expira
+- Pode ser revogado (cancelado) quando fazes logout ou quando a password é alterada
+- Tem uma data de expiração (por defeito, 7 dias)
+
+**Funções:**
+- Gerar um refresh token
+- Validar o token
+- Renovar a sessão
+- Revogar o token (logout)
+- Revogar todas as sessões de um utilizador (ex.: quando a password é alterada)
+
+**Exemplo prático:** Fazes login de manhã. Ao fim de 15 minutos, o teu acesso expira, mas o sistema usa o refresh token para te manter ligado sem teres de escrever a password outra vez.
+
+---
+
+#### 🔒 PasswordResetToken (Token de Recuperação de Password)
+**O que é:** Um **código temporário** que te permite criar uma nova password quando te esqueceste da antiga.
+
+**O que faz:**
+- É gerado quando pedes "esqueci-me da password"
+- Tem uma validade curta (por defeito, 1 hora)
+- Só pode ser usado uma vez
+- Depois de usado, é marcado como "utilizado"
+
+**Funções:**
+- Solicitar recuperação de password
+- Gerar um token temporário
+- Validar o token
+- Alterar a password
+- Invalidar o token
+- Impedir a reutilização de tokens
+
+**Exemplo prático:** Esqueceste-te da password. Clicas em "Esqueci-me da password", recebes um código por email, usas esse código para criar uma nova password. O código deixa de funcionar.
+
+---
+
+#### ⚙️ UserSetting (Configurações do Utilizador)
+**O que é:** As tuas **preferências pessoais** no sistema.
+
+**O que faz:**
+- Guarda a moeda principal (por defeito: AOA — Kwanza)
+- Guarda o idioma (por defeito: português)
+- Guarda o formato de data (por defeito: dd/MM/yyyy)
+- Guarda o tema visual (claro, escuro ou automático)
+
+**Funções:**
+- Consultar configurações
+- Atualizar a moeda
+- Alterar o idioma
+- Alterar o tema
+- Configurar o formato de data
+
+**Exemplo prático:** Preferes usar o tema escuro e datas no formato `yyyy-MM-dd`. O sistema guarda essas preferências e aplica-as em todas as tuas interações.
+
+---
+
+#### 🔔 NotificationPreference (Preferências de Notificação)
+**O que é:** Define **que tipo de avisos** queres receber.
+
+**O que faz:**
+- Controla se queres receber alertas de orçamento
+- Controla se queres receber alertas de transações
+- Controla se queres receber alertas de metas
+- Controla se queres receber notificações por email
+- Controla se queres receber notificações push (no telemóvel)
+
+**Funções:**
+- Consultar preferências
+- Ativar/desativar tipos de notificação
+- Escolher o canal (email, push)
+
+**Exemplo prático:** Não queres ser incomodado com alertas de orçamento. Desligas essa opção e deixas de receber.
+
+---
+
+### 3.2 Entidades Financeiras
+
+#### 🏦 FinancialAccount (Conta Financeira)
+**O que é:** Representa uma **conta onde tens dinheiro**.
+
+**Exemplos:**
+- Conta bancária no BFA
+- Conta bancária no BAI
+- Carteira digital (Multicaixa Express, etc.)
+- Dinheiro em mão
+- Conta poupança
+
+**O que faz:**
+- Guarda o nome da conta (ex.: "Conta BFA")
+- Guarda o tipo (banco, dinheiro, carteira digital, poupança)
+- Guarda a instituição (ex.: "Banco de Fomento Angolano")
+- Guarda o saldo inicial (quanto tinhas quando criaste a conta)
+- Guarda o saldo atual (quanto tens agora)
+- Guarda a moeda (por defeito: AOA)
+- Guarda uma descrição
+- Sabe se a conta está ativa ou desativada
+
+**Funções:**
+- Criar conta
+- Atualizar conta
+- Consultar conta
+- Listar contas do utilizador
+- Consultar saldo
+- Desativar conta
+- Consultar saldo consolidado (soma de todas as contas em AOA)
+
+**Exemplo prático:** Tens 150.000 Kz no BFA e 50.000 Kz em dinheiro. O sistema guarda duas contas separadas e mostra-te que tens 200.000 Kz no total.
+
+---
+
+#### 🏷️ Category (Categoria)
+**O que é:** Uma **etiqueta** que usas para classificar as tuas receitas e despesas.
+
+**Exemplos de receitas:**
+- Salário
+- Negócios
+- Freelance
+- Investimentos
+- Outros rendimentos
+
+**Exemplos de despesas:**
+- Alimentação
+- Transporte
+- Habitação
+- Saúde
+- Educação
+- Internet
+- Lazer
+- Outros
+
+**O que faz:**
+- Guarda o nome da categoria
+- Guarda o tipo (receita ou despesa)
+- Guarda um ícone e uma cor (para ficar bonito no ecrã)
+- Sabe se é uma categoria predefinida (do sistema) ou personalizada (criada por ti)
+- Sabe se está ativa ou desativada
+
+**Funções:**
+- Criar categoria
+- Editar categoria
+- Eliminar categoria (só as personalizadas)
+- Listar categorias
+- Filtrar por tipo (receita/despesa)
+- Consultar categorias predefinidas
+- Consultar categorias personalizadas
+
+**Exemplo prático:** O sistema já vem com 12 categorias predefinidas (5 de receita e 7 de despesa). Podes criar as tuas, como "Candengue" para gastos com os filhos.
+
+**Regra importante:** Uma despesa só pode usar categorias de despesa; uma receita só pode usar categorias de receita.
+
+---
+
+#### 💸 Transaction (Transação)
+**O que é:** Representa **cada movimento de dinheiro** — uma receita ou uma despesa.
+
+**Esta é a entidade mais importante do sistema.**
+
+**O que faz:**
+- Guarda o tipo (receita ou despesa)
+- Guarda o valor (ex.: 5.000 Kz)
+- Guarda a descrição (ex.: "Almoço no Candando")
+- Guarda a data da operação
+- Guarda o método de pagamento (dinheiro, cartão, transferência, outro)
+- Guarda o estado (concluída, pendente, cancelada)
+- Guarda uma referência (ex.: número do recibo)
+- Guarda notas adicionais
+
+**Funções:**
+- Registar receita
+- Registar despesa
+- Atualizar transação
+- Eliminar ou anular transação
+- Consultar transação
+- Listar transações
+- Filtrar por período, categoria, conta ou tipo
+- Consultar receitas totais
+- Consultar despesas totais
+- Consultar histórico financeiro
+
+**Regra importante:** Uma receita **aumenta** o saldo da conta; uma despesa **diminui** o saldo. Uma operação cancelada **não afecta** o saldo.
+
+**Exemplo prático:** Registaste um almoço de 5.000 Kz. O sistema:
+1. Cria a transação
+2. Diminui 5.000 Kz do saldo da conta escolhida
+3. Associa a categoria "Alimentação"
+4. Aparece nos relatórios e no dashboard
+
+---
+
+#### 🔄 Transfer (Transferência)
+**O que é:** Representa **passar dinheiro de uma conta para outra**, ambas tuas.
+
+**O que faz:**
+- Guarda a conta de origem
+- Guarda a conta de destino
+- Guarda o valor transferido
+- Guarda a descrição
+- Guarda a data
+- Guarda o estado (concluída, pendente, cancelada)
+- Guarda uma referência
+
+**Funções:**
+- Criar transferência
+- Consultar transferência
+- Listar transferências
+- Cancelar transferência (quando permitido)
+- Consultar transferências por período
+
+**Regra importante:** Se transferires 20.000 Kz da conta A para a conta B:
+- Conta A: **-20.000 Kz**
+- Conta B: **+20.000 Kz**
+
+A operação é feita **de uma só vez** (atómica): ou acontece tudo, ou não acontece nada. Assim, nunca ficas com dinheiro "perdido" no meio.
+
+**Exemplo prático:** Passaste 20.000 Kz do BFA para a carteira digital. O sistema tira 20.000 Kz do BFA e põe 20.000 Kz na carteira digital, tudo numa única operação.
+
+---
+
+#### 📎 TransactionAttachment (Anexo de Transação)
+**O que é:** Um **comprovativo** anexado a uma transação.
+
+**Exemplos:**
+- Recibo do supermercado
+- Comprovativo de transferência
+- Fatura
+- Fotografia de uma despesa
+
+**O que faz:**
+- Guarda o nome do ficheiro
+- Guarda o local onde o ficheiro está guardado
+- Guarda o tipo de ficheiro (imagem, PDF, etc.)
+- Guarda o tamanho do ficheiro
+- Guarda a data do envio
+
+**Funções:**
+- Anexar comprovativo
+- Consultar anexos
+- Eliminar anexo
+- Validar formato
+- Validar tamanho do ficheiro
+
+**Exemplo prático:** Registaste uma despesa de 50.000 Kz. Anexas a fotografia do recibo para teres prova.
+
+---
+
+### 3.3 Entidades de Planeamento Financeiro
+
+#### 📊 Budget (Orçamento)
+**O que é:** Um **limite de gastos** que defines para um determinado período.
+
+**Exemplo:** "Quero gastar no máximo 80.000 Kz em alimentação durante Dezembro."
+
+**O que faz:**
+- Guarda o nome do orçamento
+- Guarda o limite definido (ex.: 80.000 Kz)
+- Guarda o período (semanal, mensal, anual)
+- Guarda a data de início e de fim
+- Guarda a percentagem para alerta (ex.: avisar aos 80%)
+- Guarda o estado (ativo, concluído, cancelado)
+
+**Funções:**
+- Criar orçamento
+- Atualizar orçamento
+- Consultar orçamento
+- Listar orçamentos
+- Eliminar orçamento
+- Consultar despesas acumuladas
+- Calcular saldo disponível
+- Calcular percentagem consumida
+- Verificar se o orçamento foi ultrapassado
+
+**Exemplo prático:** Definiste um orçamento de 80.000 Kz para alimentação em Dezembro. O sistema vai somando as despesas de alimentação e avisa-te quando chegares aos 50%, 80%, 100% e 120% do limite.
+
+---
+
+#### 📋 BudgetCategory (Categoria do Orçamento)
+**O que é:** Liga um orçamento a **uma ou várias categorias**, com um valor específico para cada uma.
+
+**Exemplo:** Um orçamento mensal de 150.000 Kz pode ter:
+- Alimentação: 60.000 Kz
+- Transporte: 30.000 Kz
+- Internet: 10.000 Kz
+- Lazer: 50.000 Kz
+
+**O que faz:**
+- Guarda o orçamento associado
+- Guarda a categoria associada
+- Guarda o valor reservado para essa categoria
+
+**Funções:**
+- Associar categoria ao orçamento
+- Remover categoria do orçamento
+- Atualizar valor reservado
+- Consultar categorias do orçamento
+- Calcular consumo por categoria
+
+**Exemplo prático:** O teu orçamento de 150.000 Kz está dividido por 4 categorias. O sistema sabe quanto gastaste em cada uma e avisa-te se estourares uma delas.
+
+---
+
+#### 🚨 BudgetAlert (Alerta de Orçamento)
+**O que é:** Um **aviso** gerado quando atinges um limite do orçamento.
+
+**O que faz:**
+- Guarda o orçamento associado
+- Guarda o utilizador
+- Guarda a percentagem atingida (ex.: 80%)
+- Guarda o valor gasto nesse momento
+- Guarda a data do alerta
+- Guarda o estado (pendente, enviado, lido)
+
+**Funções:**
+- Gerar alerta de orçamento
+- Consultar alertas
+- Marcar alerta como lido
+- Consultar alertas por orçamento
+- Evitar alertas duplicados para o mesmo limite e período
+
+**Exemplo de comportamento:**
+
+| Percentagem consumida | Ação |
+|---|---|
+| 50% | Aviso informativo |
+| 80% | Alerta de atenção |
+| 100% | Orçamento atingido |
+| 120% | Orçamento ultrapassado |
+
+**Exemplo prático:** Já gastaste 64.000 Kz dos 80.000 Kz de alimentação (80%). O sistema gera um alerta e envia-te uma notificação.
+
+---
+
+### 3.4 Entidades de Poupança e Objetivos
+
+#### 🎯 SavingsGoal (Meta Financeira)
+**O que é:** Um **objetivo de poupança** que queres alcançar.
+
+**Exemplos:**
+- Comprar um computador
+- Comprar uma viatura
+- Criar um fundo de emergência
+- Poupar para uma viagem
+
+**O que faz:**
+- Guarda o nome da meta
+- Guarda uma descrição
+- Guarda o valor pretendido (ex.: 800.000 Kz)
+- Guarda o valor já acumulado
+- Guarda a moeda
+- Guarda a data de início
+- Guarda a data prevista para atingir a meta
+- Guarda o estado (em progresso, concluída, cancelada)
+
+**Funções:**
+- Criar meta financeira
+- Atualizar meta
+- Consultar metas
+- Listar metas
+- Adicionar poupança
+- Consultar progresso
+- Calcular percentagem alcançada
+- Concluir meta
+- Cancelar meta
+
+**Exemplo prático:** Queres comprar um computador de 800.000 Kz. Já poupaste 100.000 Kz (12,5% da meta). O sistema mostra-te o progresso.
+
+---
+
+#### 💰 GoalContribution (Contribuição para Meta)
+**O que é:** Representa **cada vez que colocas dinheiro numa meta**.
+
+**O que faz:**
+- Guarda a meta associada
+- Guarda a conta de onde saiu o dinheiro
+- Guarda o valor contribuído
+- Guarda a data
+- Guarda uma descrição
+
+**Funções:**
+- Registar contribuição
+- Consultar contribuições
+- Listar contribuições por meta
+- Anular contribuição (quando permitido)
+- Calcular total acumulado
+
+**Regra importante:** Quando contribuis com 10.000 Kz para uma meta, o sistema:
+1. Registra a contribuição
+2. **Retira 10.000 Kz** da conta financeira escolhida
+3. **Adiciona 10.000 Kz** ao valor acumulado da meta
+
+Tudo isto acontece **de uma só vez** (atómico).
+
+**Exemplo prático:** Contribuíste com 50.000 Kz da conta BFA para a meta "Computador". O BFA perde 50.000 Kz e a meta ganha 50.000 Kz.
+
+---
+
+### 3.5 Entidades de Notificações
+
+#### 🔔 Notification (Notificação)
+**O que é:** Um **aviso** enviado ao utilizador pelo sistema.
+
+**O que faz:**
+- Guarda o destinatário (utilizador)
+- Guarda o título
+- Guarda a mensagem
+- Guarda o tipo (orçamento, transação, meta, sistema)
+- Guarda o estado (não lida, lida)
+- Guarda a data de criação
+- Guarda a data de leitura
+
+**Funções:**
+- Criar notificação
+- Enviar notificação
+- Consultar notificações
+- Listar notificações não lidas
+- Marcar como lida
+- Marcar todas como lidas
+- Eliminar notificação
+
+**Exemplo prático:** O sistema envia-te uma notificação: "O teu orçamento de Alimentação atingiu 80% do limite."
+
+---
+
+### 3.6 Entidades de Auditoria e Configuração
+
+#### 📜 AuditLog (Registo de Auditoria)
+**O que é:** Um **histórico** de todas as operações importantes feitas no sistema.
+
+**O que faz:**
+- Guarda o utilizador que fez a operação
+- Guarda a ação realizada (ex.: `CREATE_TRANSACTION`)
+- Guarda a entidade afectada (ex.: `Transaction`)
+- Guarda o identificador do registo afectado
+- Guarda o valor anterior (antes da alteração)
+- Guarda o valor novo (depois da alteração)
+- Guarda o endereço IP
+- Guarda a data da operação
+
+**Funções:**
+- Registar operação
+- Consultar histórico
+- Filtrar por utilizador
+- Filtrar por entidade
+- Consultar alterações
+- Consultar operações por período
+
+**Exemplo prático:** Alteraste uma despesa de 5.000 Kz para 7.000 Kz. O sistema registra:
+- Valor anterior: 5.000 Kz
+- Novo valor: 7.000 Kz
+- Operação: `UPDATE_TRANSACTION`
+- Data e hora da alteração
+- Quem fez a alteração
+
+**Para que serve?** Para segurança e rastreabilidade. Se algo correr mal, consegues ver quem fez o quê e quando.
+
+---
+
+#### 💱 CurrencyRate (Taxa de Câmbio)
+**O que é:** Guarda as **taxas de câmbio** entre moedas.
+
+**O que faz:**
+- Guarda a moeda de origem (ex.: USD)
+- Guarda a moeda de destino (ex.: AOA)
+- Guarda a taxa de câmbio (ex.: 1 USD = 920,50 AOA)
+- Guarda a data de validade
+- Guarda a fonte (ex.: manual, banco central)
+- Guarda a data de registo
+
+**Funções:**
+- Registar taxa de câmbio
+- Consultar taxa
+- Converter valores
+- Consultar histórico de câmbio
+- Atualizar taxas
+
+**Exemplo prático:** Queres saber quanto valem 100 USD em Kwanzas. O sistema consulta a taxa mais recente (1 USD = 920,50 AOA) e diz-te: 92.050 Kz.
+
+**Nota:** Para a primeira versão, esta entidade está preparada para uma futura expansão. Não é necessário integrar imediatamente uma API externa.
+
+---
+
+## 4. Como tudo funciona junto (exemplo real)
+
+Imagina que és o **Oséias**. Vamos seguir um dia normal no KwanzaGest:
+
+### Passo 1: Registo e login
+- Criaste a tua conta (`User`)
+- Fizeste login e recebeste um `RefreshToken`
+- As tuas preferências foram guardadas (`UserSetting`, `NotificationPreference`)
+
+### Passo 2: Criar contas
+- Criaste a conta "BFA" com 150.000 Kz (`FinancialAccount`)
+- Criaste a conta "Carteira Digital" com 50.000 Kz (`FinancialAccount`)
+
+### Passo 3: Registar transações
+- Registaste uma receita de salário de 500.000 Kz (`Transaction` tipo `INCOME`, categoria "Salário")
+- O saldo do BFA passou a 650.000 Kz
+- Registaste uma despesa de 5.000 Kz no Candando (`Transaction` tipo `EXPENSE`, categoria "Alimentação")
+- O saldo do BFA passou a 645.000 Kz
+
+### Passo 4: Transferir entre contas
+- Transferiste 25.000 Kz do BFA para a carteira digital (`Transfer`)
+- BFA: 620.000 Kz
+- Carteira digital: 75.000 Kz
+
+### Passo 5: Criar orçamento
+- Criaste um orçamento de 80.000 Kz para alimentação em Dezembro (`Budget`)
+- Associaste a categoria "Alimentação" com 60.000 Kz (`BudgetCategory`)
+- Quando as despesas de alimentação atingirem 40.000 Kz (50%), o sistema gera um alerta (`BudgetAlert`)
+- O alerta aparece como notificação (`Notification`)
+
+### Passo 6: Criar meta
+- Criaste a meta "Comprar computador" com objetivo de 800.000 Kz (`SavingsGoal`)
+- Contribuíste com 100.000 Kz da conta BFA (`GoalContribution`)
+- BFA: 520.000 Kz
+- Meta: 100.000 Kz acumulados (12,5%)
+
+### Passo 7: Consultar relatórios
+- O sistema calcula:
+  - Total de receitas do mês
+  - Total de despesas do mês
+  - Saldo mensal
+  - Despesas por categoria
+  - Evolução do saldo
+  - Orçamentos utilizados
+  - Progresso das metas
+
+### Passo 8: Ver o dashboard
+- O dashboard mostra:
+  - Saldo total: 595.000 Kz
+  - Receitas do mês: 500.000 Kz
+  - Despesas do mês: 5.000 Kz
+  - Saldo mensal: 495.000 Kz
+  - Orçamento utilizado: 6,25%
+  - Metas ativas: 1
+  - Total poupado: 100.000 Kz
+  - Notificações não lidas: 0
+
+### Passo 9: Auditoria
+- Todas as operações importantes ficaram registadas (`AuditLog`)
+- Se algo correr mal, é possível ver o histórico
+
+---
+
+## 5. Segurança e privacidade
+
+### 5.1 A tua password está protegida
+- A password é guardada de forma **encriptada** (BCrypt). Nem os administradores conseguem lê-la.
+
+### 5.2 A tua sessão é segura
+- Usa **tokens JWT** (uma espécie de "chave temporária")
+- O token de acesso expira em 15 minutos
+- O token de renovação expira em 7 dias
+- Quando fazes logout, o token é revogado
+
+### 5.3 Os teus dados estão isolados
+- **Ninguém** consegue ver as tuas contas, transações ou orçamentos
+- Cada utilizador só acede aos seus próprios dados
+- Isto é garantido em todas as operações do sistema
+
+### 5.4 As operações são rastreadas
+- Todas as operações importantes ficam registadas no `AuditLog`
+- Sabes sempre quem fez o quê e quando
+
+---
+
+## 6. O que o sistema faz por ti (resumo)
+
+### ✅ Controlar receitas e despesas
+- Registas cada movimento
+- O sistema atualiza os saldos automaticamente
+
+### ✅ Gerir múltiplas contas
+- Contas bancárias, carteiras digitais, dinheiro em mão, poupanças
+- Saldo consolidado de todas as contas em AOA
+
+### ✅ Acompanhar saldos em tempo real
+- Cada transação atualiza o saldo imediatamente
+- Nunca ficas com dúvidas sobre quanto tens
+
+### ✅ Organizar por categorias
+- 12 categorias predefinidas
+- Podes criar as tuas categorias personalizadas
+
+### ✅ Criar orçamentos mensais
+- Defines limites de gastos
+- O sistema avisa-te quando estás a chegar ao limite
+
+### ✅ Gerar relatórios
+- Resumo financeiro
+- Receitas vs despesas
+- Despesas por categoria
+- Relatório mensal com comparação ao mês anterior
+
+### ✅ Visualizar indicadores
+- Dashboard com saldo total, receitas, despesas, orçamentos, metas
+- Gráficos de evolução
+
+### ✅ Receber notificações
+- Alertas de orçamento
+- Alertas de metas
+- Alertas de transações
+
+### ✅ Garantir segurança
+- Password encriptada
+- Tokens JWT
+- Isolamento entre utilizadores
+- Auditoria de operações
+
+### ✅ Manter histórico
+- Todas as operações ficam registadas
+- Rastreabilidade completa
+
+---
+
+## 7. Glossário (para quem não é técnico)
+
+| Termo | O que significa |
+|---|---|
+| **API** | A forma como o sistema comunica com outras aplicações |
+| **Backend** | A parte do sistema que guarda e processa os dados (o "cérebro") |
+| **Frontend** | A parte visual que o utilizador vê (ainda não foi feito) |
+| **Base de dados** | O local onde os dados são guardados |
+| **Entidade** | Uma "peça" do sistema que representa algo (ex.: utilizador, conta, transação) |
+| **Transação** | Uma operação de dinheiro (receita ou despesa) |
+| **Saldo** | Quanto dinheiro tens numa conta |
+| **Orçamento** | Um limite de gastos |
+| **Meta** | Um objetivo de poupança |
+| **Categoria** | Uma etiqueta para classificar |
+| **JWT** | Uma "chave" digital que prova quem és |
+| **Encriptação** | Transformar dados para que ninguém os possa ler |
+| **Atómico** | Ou acontece tudo, ou não acontece nada |
+| **Auditoria** | Histórico de operações |
+| **Moeda base** | A moeda principal do sistema (AOA — Kwanza) |
+
+---
+
+## 8. Conclusão
+
+O **KwanzaGest** é um sistema completo de gestão financeira pessoal, pensado para a realidade angolana. Ajuda-te a:
+
+- **Saber** para onde vai o teu dinheiro
+- **Controlar** os teus gastos
+- **Poupar** para os teus objetivos
+- **Planear** o teu futuro financeiro
+- **Proteger** os teus dados
+
+Tudo isto com **segurança**, **integridade** e **rastreabilidade**.
+
+O sistema está pronto para ser usado por um frontend (aplicação web ou móvel) e para evoluir com novas funcionalidades.
+
+---
+
+**Autor:** Oséias Dias  
+**Repositório:** https://github.com/OseiasDias/kwanzagest  
+**Licença:** MIT
