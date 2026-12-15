@@ -1,6 +1,5 @@
 package com.kwanzagest.utilizador.service;
 
-import com.kwanzagest.seguranca.CustomUserDetailsService;
 import com.kwanzagest.utilizador.dto.request.UpdateUserRequest;
 import com.kwanzagest.utilizador.dto.response.UserResponse;
 import com.kwanzagest.utilizador.entity.User;

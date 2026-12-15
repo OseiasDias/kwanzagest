@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
 import java.util.UUID;
-
 public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
 
     Optional<Transaction> findByIdAndUserId(UUID id, UUID userId);
@@ -78,4 +77,15 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID> 
      * Verifica se uma categoria está em uso (para impedir eliminação física).
      */
     boolean existsByCategoryId(UUID categoryId);
+
+        @Query("""
+            SELECT COUNT(t) FROM Transaction t
+            WHERE t.user.id = :userId
+              AND t.status <> com.kwanzagest.transacao.enums.TransactionStatus.CANCELLED
+              AND (:startDate IS NULL OR t.transactionDate >= :startDate)
+              AND (:endDate IS NULL OR t.transactionDate <= :endDate)
+            """)
+    long countNonCancelledByPeriod(@Param("userId") UUID userId,
+                                   @Param("startDate") LocalDate startDate,
+                                   @Param("endDate") LocalDate endDate);
 }
