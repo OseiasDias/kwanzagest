@@ -1,0 +1,12 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: test-secret-key-please-change-in-production-0123456789abcdef0123456789abcdef

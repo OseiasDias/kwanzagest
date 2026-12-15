@@ -1,0 +1,52 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: kwanzagest-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-kwanzagest}
+      POSTGRES_USER: ${DB_USER:-kwanzagest}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-kwanzagest}
+      PGDATA: /var/lib/postgresql/data/pgdata
+      TZ: Africa/Luanda
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - kwanzagest_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-kwanzagest} -d ${DB_NAME:-kwanzagest}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - kwanzagest-net
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: kwanzagest-pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_EMAIL:-admin@kwanzagest.com}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: "False"
+      PGADMIN_CONFIG_MASTER_PASSWORD_REQUIRED: "False"
+    ports:
+      - "${PGADMIN_PORT:-5050}:80"
+    volumes:
+      - kwanzagest_pgadmin:/var/lib/pgadmin
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - kwanzagest-net
+volumes:
+  kwanzagest_pgdata:
+    name: kwanzagest_pgdata
+  kwanzagest_pgadmin:
+    name: kwanzagest_pgadmin
+
+networks:
+  kwanzagest-net:
+    name: kwanzagest-net
+    driver: bridge
